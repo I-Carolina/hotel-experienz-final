@@ -1,54 +1,65 @@
-const axios =
-require("axios");
+const axios = require("axios");
 
-exports.obtenerClima =
-async(req,res)=>{
+exports.obtenerClima = async (req, res) => {
+    try {
+        const ciudad = req.query.ciudad;
 
-try{
-const ciudad =
-req.query.ciudad;
+        if (!ciudad) {
+            return res.status(400).json({
+                mensaje: "Debe proporcionar una ciudad"
+            });
+        }
 
-if(!ciudad){
-return res.status(400).json({
-mensaje:
-"Debe proporcionar una ciudad"
-});
-}
+        // Buscar coordenadas de la ciudad
+        const respuesta = await axios.get(
+            "https://geocoding-api.open-meteo.com/v1/search",
+            {
+                params: {
+                    name: ciudad,
+                    count: 1,
+                    language: "es",
+                    format: "json"
+                },
+                timeout: 15000
+            }
+        );
 
-const respuesta =
-await axios.get(
-`https://geocoding-api.open-meteo.com/v1/search?name=${ciudad}&count=1`
-);
+        if (!respuesta.data.results ||
+            respuesta.data.results.length === 0) {
+            return res.status(404).json({
+                mensaje: "Ciudad no encontrada"
+            });
+        }
 
-if(
-!respuesta.data.results
-){
-return res.status(404).json({
-mensaje:
-"Ciudad no encontrada"
-});
-}
+        const lugar = respuesta.data.results[0];
+        const lat = lugar.latitude;
+        const lon = lugar.longitude;
 
-const lat =
-respuesta.data.results[0].latitude;
+        // Consultar temperatura actual
+        const clima = await axios.get(
+            "https://api.open-meteo.com/v1/forecast",
+            {
+                params: {
+                    latitude: lat,
+                    longitude: lon,
+                    current: "temperature_2m"
+                },
+                timeout: 15000
+            }
+        );
 
-const lon =
-respuesta.data.results[0].longitude;
+        return res.json({
+            ciudad: lugar.name,
+            temperatura: clima.data.current.temperature_2m
+        });
 
-const clima =
-await axios.get(
-`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`
-);
+    } catch (error) {
+        console.error("Error API clima:", error.message);
+        console.error("Detalle:", error.response?.data || "Sin respuesta de API externa");
 
-res.json({
-ciudad,
-temperatura:
-clima.data.current_weather.temperature
-});
-}catch(error){
-res.status(500).json({
-mensaje:
-"Error de conexión API"
-});
-}
+        return res.status(500).json({
+            mensaje: "Error de conexión con la API del clima",
+            detalle: error.code || error.message
+        });
+    }
 };
