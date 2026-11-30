@@ -53,13 +53,18 @@ exports.obtenerClima = async (req, res) => {
             temperatura: clima.data.current.temperature_2m
         });
 
-    } catch (error) {
-        console.error("Error API clima:", error.message);
-        console.error("Detalle:", error.response?.data || "Sin respuesta de API externa");
+    }   catch (error) {
+    console.error("ERROR CLIMA:", {
+        mensaje: error.message,
+        url: error.config?.url,
+        parametros: error.config?.params,
+        status: error.response?.status,
+        respuesta: error.response?.data
+    });
 
-        return res.status(500).json({
-            mensaje: "Error de conexión con la API del clima",
-            detalle: error.code || error.message
-        });
-    }
-};
+    return res.status(500).json({
+        mensaje: "Error de conexión con la API del clima",
+        detalle: error.response?.data || error.message,
+        status: error.response?.status || null
+    });
+}}
