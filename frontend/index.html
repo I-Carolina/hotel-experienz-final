@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Experienz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="barra-superior">
+        <div class="info-usuario">
+            <span id="rolUsuario">
+                Usuario
+            </span>
+        </div>
+        <button
+            class="btn-logout"
+            onclick="logout()">
+            Cerrar Sesión
+        </button>
+    </div>
+
+    <header class="encabezado">
+        <div class="encabezado-contenido">
+            <h1>
+                HOTEL EXPERIENZ
+            </h1>
+        </div>
+    </header>
+
+    <section class="panel-superior">
+        <div class="clima-box">
+            <h2>
+                Consulta de Clima
+            </h2>
+            <input
+                type="text"
+                id="ciudad"
+                placeholder="Ingrese ciudad">
+            <button
+                onclick="obtenerClima()">
+                Buscar Clima
+            </button>
+            <div id="clima"></div> 
+        </div>
+
+        <div class="busqueda-box">
+            <h2>
+                Buscar Habitación
+            </h2>
+            <input
+                type="text"
+                id="buscar">
+            <button
+                onclick="filtrarHabitaciones()">
+                Buscar
+            </button>
+            <div id="resultadoBusqueda"></div>
+        </div>
+    </section>
+
+    <main>
+        <section class="admin">
+            <h2>
+                Administración de Habitaciones
+            </h2>
+            <input
+                type="text"
+                id="nombre"
+                placeholder="Nombre de habitación">
+            <input
+                type="number"
+                id="precio"
+                placeholder="Precio">
+            <input
+                type="text"
+                id="descripcion"
+                placeholder="Descripción">
+            <button
+                onclick="agregarHabitacion()">
+                Agregar Habitación
+            </button>
+            <div id="lista"></div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>
+            © 2026 Hotel Experienz.
+            Todos los derechos reservados.
+        </p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
