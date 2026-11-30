@@ -14,7 +14,12 @@ require("./routes/climaRoutes");
 const errorHandler =
 require("./middleware/errorHandler");
 
-app.use(cors());
+app.use(cors({
+    origin: "https://glittery-florentine-8bea1e.netlify.app",
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
