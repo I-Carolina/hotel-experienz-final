@@ -7,12 +7,15 @@ if (
     window.location = "login.html";
 }
 
-const API = "http://localhost:3000/api";
+const API =
+"https://hotel-experienz-final.onrender.com/api";
 let rolUsuario = "";
 
 /* LOGIN */
 
 function login() {
+
+    
     const usuario =
         document.getElementById("usuario").value;
     const password =
