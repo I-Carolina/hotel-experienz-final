@@ -15,7 +15,10 @@ const errorHandler =
 require("./middleware/errorHandler");
 
 app.use(cors({
-    origin: "https://glittery-florentine-8bea1e.netlify.app",
+    origin: [
+        "https://glittery-florentine-8bea1e.netlify.app",
+        /^https:\/\/[a-z0-9-]+--glittery-florentine-8bea1e\.netlify\.app$/
+    ],
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
